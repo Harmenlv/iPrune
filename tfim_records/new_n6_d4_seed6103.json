@@ -1,0 +1,147 @@
+{
+  "group": "new_n6_d4",
+  "qubits": 6,
+  "depth": 4,
+  "seed": 6103,
+  "training": {
+    "group": "new_n6_d4",
+    "seed": 6103,
+    "converged": true,
+    "steps": 4108,
+    "last_energy": -7.457385675653006,
+    "window_range": 4.9879135766595084e-05,
+    "stop_reason": "plateau_tolerance",
+    "baseline_signature": "f92e4ea428371f43"
+  },
+  "baseline_signature": "f92e4ea428371f43",
+  "rows": [
+    {
+      "delta": 0.6,
+      "deleted_positions": [],
+      "actual_state_distance": 0.0,
+      "actual_process_distance": 0.0,
+      "state_single_raw": 0.0,
+      "state_pair_raw": 0.0,
+      "quest_single_raw": 0.0,
+      "quest_pair_raw": 0.0,
+      "quest_pair_to_state_raw": 0.0,
+      "blocks_single": [],
+      "blocks_pair": []
+    },
+    {
+      "delta": 0.8,
+      "deleted_positions": [],
+      "actual_state_distance": 0.0,
+      "actual_process_distance": 0.0,
+      "state_single_raw": 0.0,
+      "state_pair_raw": 0.0,
+      "quest_single_raw": 0.0,
+      "quest_pair_raw": 0.0,
+      "quest_pair_to_state_raw": 0.0,
+      "blocks_single": [],
+      "blocks_pair": []
+    },
+    {
+      "delta": 1.0,
+      "deleted_positions": [],
+      "actual_state_distance": 0.0,
+      "actual_process_distance": 0.0,
+      "state_single_raw": 0.0,
+      "state_pair_raw": 0.0,
+      "quest_single_raw": 0.0,
+      "quest_pair_raw": 0.0,
+      "quest_pair_to_state_raw": 0.0,
+      "blocks_single": [],
+      "blocks_pair": []
+    },
+    {
+      "delta": 1.2,
+      "deleted_positions": [],
+      "actual_state_distance": 0.0,
+      "actual_process_distance": 0.0,
+      "state_single_raw": 0.0,
+      "state_pair_raw": 0.0,
+      "quest_single_raw": 0.0,
+      "quest_pair_raw": 0.0,
+      "quest_pair_to_state_raw": 0.0,
+      "blocks_single": [],
+      "blocks_pair": []
+    },
+    {
+      "delta": 1.4,
+      "deleted_positions": [
+        28,
+        38,
+        39,
+        40
+      ],
+      "actual_state_distance": 0.9733890302531258,
+      "actual_process_distance": 0.9552993468490071,
+      "state_single_raw": 2.647658093700409,
+      "state_pair_raw": 1.665457432701822,
+      "quest_single_raw": 2.6950384240620746,
+      "quest_pair_raw": 1.676967130544507,
+      "quest_pair_to_state_raw": 2.0,
+      "blocks_single": [
+        {
+          "deleted_positions": [
+            28
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.6831976401030622,
+          "input_trace_distance": 0.6830585771279041,
+          "process_converted_state_upper": 1.0
+        },
+        {
+          "deleted_positions": [
+            38
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.7006753014805209,
+          "input_trace_distance": 0.6535050411345804,
+          "process_converted_state_upper": 1.0
+        },
+        {
+          "deleted_positions": [
+            39
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.622371161538825,
+          "input_trace_distance": 0.6223711285417218,
+          "process_converted_state_upper": 0.9322612066810249
+        },
+        {
+          "deleted_positions": [
+            40
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.6887943209396663,
+          "input_trace_distance": 0.6887233468962028,
+          "process_converted_state_upper": 1.0
+        }
+      ],
+      "blocks_pair": [
+        {
+          "deleted_positions": [
+            28,
+            38
+          ],
+          "process_dimension": 64,
+          "process_distance_native": 0.853552270717796,
+          "input_trace_distance": 0.8330768035929378,
+          "process_converted_state_upper": 1.0
+        },
+        {
+          "deleted_positions": [
+            39,
+            40
+          ],
+          "process_dimension": 4,
+          "process_distance_native": 0.8234148598267109,
+          "input_trace_distance": 0.832380629108884,
+          "process_converted_state_upper": 1.0
+        }
+      ]
+    }
+  ]
+}

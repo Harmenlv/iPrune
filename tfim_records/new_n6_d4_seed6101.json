@@ -1,0 +1,287 @@
+{
+  "group": "new_n6_d4",
+  "qubits": 6,
+  "depth": 4,
+  "seed": 6101,
+  "training": {
+    "group": "new_n6_d4",
+    "seed": 6101,
+    "converged": true,
+    "steps": 2275,
+    "last_energy": -7.717955349736377,
+    "window_range": 4.9997793507117194e-05,
+    "stop_reason": "plateau_tolerance",
+    "baseline_signature": "6d0c5d154fa89320"
+  },
+  "baseline_signature": "6d0c5d154fa89320",
+  "rows": [
+    {
+      "delta": 0.6,
+      "deleted_positions": [
+        29
+      ],
+      "actual_state_distance": 0.20055388767673046,
+      "actual_process_distance": 0.20171094357329508,
+      "state_single_raw": 0.2005538876767305,
+      "state_pair_raw": 0.2005538876767305,
+      "quest_single_raw": 0.20171094357329233,
+      "quest_pair_raw": 0.20171094357329233,
+      "quest_pair_to_state_raw": 0.2867396339999579,
+      "blocks_single": [
+        {
+          "deleted_positions": [
+            29
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.20171094357329233,
+          "input_trace_distance": 0.2005538876767305,
+          "process_converted_state_upper": 0.2867396339999579
+        }
+      ],
+      "blocks_pair": [
+        {
+          "deleted_positions": [
+            29
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.20171094357329233,
+          "input_trace_distance": 0.2005538876767305,
+          "process_converted_state_upper": 0.2867396339999579
+        }
+      ]
+    },
+    {
+      "delta": 0.8,
+      "deleted_positions": [
+        29
+      ],
+      "actual_state_distance": 0.20055388767673046,
+      "actual_process_distance": 0.20171094357329508,
+      "state_single_raw": 0.2005538876767305,
+      "state_pair_raw": 0.2005538876767305,
+      "quest_single_raw": 0.20171094357329233,
+      "quest_pair_raw": 0.20171094357329233,
+      "quest_pair_to_state_raw": 0.2867396339999579,
+      "blocks_single": [
+        {
+          "deleted_positions": [
+            29
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.20171094357329233,
+          "input_trace_distance": 0.2005538876767305,
+          "process_converted_state_upper": 0.2867396339999579
+        }
+      ],
+      "blocks_pair": [
+        {
+          "deleted_positions": [
+            29
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.20171094357329233,
+          "input_trace_distance": 0.2005538876767305,
+          "process_converted_state_upper": 0.2867396339999579
+        }
+      ]
+    },
+    {
+      "delta": 1.0,
+      "deleted_positions": [
+        29,
+        41
+      ],
+      "actual_state_distance": 0.40510701914179087,
+      "actual_process_distance": 0.7778047268406328,
+      "state_single_raw": 0.6129374975969383,
+      "state_pair_raw": 0.4051070191417909,
+      "quest_single_raw": 0.9686700221096306,
+      "quest_pair_raw": 0.7778047268406328,
+      "quest_pair_to_state_raw": 1.0,
+      "blocks_single": [
+        {
+          "deleted_positions": [
+            29
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.20171094357329233,
+          "input_trace_distance": 0.2005538876767305,
+          "process_converted_state_upper": 0.2867396339999579
+        },
+        {
+          "deleted_positions": [
+            41
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.7669590785363383,
+          "input_trace_distance": 0.4123836099202078,
+          "process_converted_state_upper": 1.0
+        }
+      ],
+      "blocks_pair": [
+        {
+          "deleted_positions": [
+            29,
+            41
+          ],
+          "process_dimension": 64,
+          "process_distance_native": 0.7778047268406328,
+          "input_trace_distance": 0.4051070191417909,
+          "process_converted_state_upper": 1.0
+        }
+      ]
+    },
+    {
+      "delta": 1.2,
+      "deleted_positions": [
+        16,
+        29
+      ],
+      "actual_state_distance": 0.5361987157920717,
+      "actual_process_distance": 0.5476175467592461,
+      "state_single_raw": 0.7149318365481913,
+      "state_pair_raw": 0.5361987157920717,
+      "quest_single_raw": 0.7215099595528058,
+      "quest_pair_raw": 0.5476175467592451,
+      "quest_pair_to_state_raw": 1.0,
+      "blocks_single": [
+        {
+          "deleted_positions": [
+            16
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.5197990159795135,
+          "input_trace_distance": 0.5193467336783536,
+          "process_converted_state_upper": 0.7634432972620979
+        },
+        {
+          "deleted_positions": [
+            29
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.20171094357329233,
+          "input_trace_distance": 0.19558510286983766,
+          "process_converted_state_upper": 0.2867396339999579
+        }
+      ],
+      "blocks_pair": [
+        {
+          "deleted_positions": [
+            16,
+            29
+          ],
+          "process_dimension": 64,
+          "process_distance_native": 0.5476175467592451,
+          "input_trace_distance": 0.5361987157920717,
+          "process_converted_state_upper": 1.0
+        }
+      ]
+    },
+    {
+      "delta": 1.4,
+      "deleted_positions": [
+        0,
+        12,
+        16,
+        29,
+        36,
+        39
+      ],
+      "actual_state_distance": 0.8985106222718989,
+      "actual_process_distance": 0.9978991433319375,
+      "state_single_raw": 3.248299785032023,
+      "state_pair_raw": 2.0894465054781532,
+      "quest_single_raw": 3.939032401711481,
+      "quest_pair_raw": 2.4692947120660285,
+      "quest_pair_to_state_raw": 3.0,
+      "blocks_single": [
+        {
+          "deleted_positions": [
+            0
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.9899472914894796,
+          "input_trace_distance": 0.694163507163987,
+          "process_converted_state_upper": 1.0
+        },
+        {
+          "deleted_positions": [
+            12
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.6704745311271392,
+          "input_trace_distance": 0.670474529389003,
+          "process_converted_state_upper": 1.0
+        },
+        {
+          "deleted_positions": [
+            16
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.5197990159795135,
+          "input_trace_distance": 0.5189970793195634,
+          "process_converted_state_upper": 0.7634432972620979
+        },
+        {
+          "deleted_positions": [
+            29
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.20171094357329233,
+          "input_trace_distance": 0.18460589161389093,
+          "process_converted_state_upper": 0.2867396339999579
+        },
+        {
+          "deleted_positions": [
+            36
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.710574145488115,
+          "input_trace_distance": 0.5744042473047609,
+          "process_converted_state_upper": 1.0
+        },
+        {
+          "deleted_positions": [
+            39
+          ],
+          "process_dimension": 2,
+          "process_distance_native": 0.8465264740539412,
+          "input_trace_distance": 0.6056545302408182,
+          "process_converted_state_upper": 1.0
+        }
+      ],
+      "blocks_pair": [
+        {
+          "deleted_positions": [
+            0,
+            12
+          ],
+          "process_dimension": 64,
+          "process_distance_native": 0.994478919774169,
+          "input_trace_distance": 0.8662696569023928,
+          "process_converted_state_upper": 1.0
+        },
+        {
+          "deleted_positions": [
+            16,
+            29
+          ],
+          "process_dimension": 64,
+          "process_distance_native": 0.5476175467592451,
+          "input_trace_distance": 0.5170132405128971,
+          "process_converted_state_upper": 1.0
+        },
+        {
+          "deleted_positions": [
+            36,
+            39
+          ],
+          "process_dimension": 16,
+          "process_distance_native": 0.9271982455326142,
+          "input_trace_distance": 0.7061636080628636,
+          "process_converted_state_upper": 1.0
+        }
+      ]
+    }
+  ]
+}
