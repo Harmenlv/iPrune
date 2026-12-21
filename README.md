@@ -1,120 +1,286 @@
 
-```
 # iPrune
 
 ![Status](https://img.shields.io/badge/status-reproducibility%20package-informational)
 ![Manuscript](https://img.shields.io/badge/manuscript-source%20available-success)
 
-Reproducibility package for **iPrune** — *Realized-path state-change certificates for task-conditioned quantum-circuit pruning* (Duan, Deng, Liu, Shao, Yao & Jiang, Physica Scripta): the LaTeX sources, the archived experimental records, and the scripts used to re-check every numerical result reported in the paper.
+**Reproducibility package for:**
 
-The package is designed for **saved-record verification and recomputation**: given the archived inputs, each reported quantity (tables, statistics, certificates, selected figures) can be re-derived and compared against the value printed in the manuscript. It deliberately makes no claim that every historical training run can be regenerated from scratch on a clean machine — see [Scope and limitations](#scope-and-limitations).
+*Realized-path State-Change Certificates for Task-Conditioned Quantum-Circuit Pruning*
 
-## Contents
+T. Duan, X. Deng, W. Liu, H. Shao, Q. Yao, and Y. Jiang  
+*Physica Scripta* (revision submitted)
 
-- `experiments/reviewer_1/`, `experiments/reviewer_2/` — the twelve reproducibility checks. Each item is self-contained: its own `README.md`, `run.py`, verification code, inputs, and generated results.
-- `experiments/original/` — selected original experiment records retained for traceability.
-- `scripts/index.json` — index mapping each check to its directory and to the historical input paths reconstructed by the runner.
-- `verification/`, `figures/` — shared verification utilities, saved records, and figure-generation code.
-- `manuscript/` — clean and highlighted manuscript sources, supplementary-material source, response-letter sources, and figures.
-- `reproduce.py` — command-line entry point for the reproducibility checks.
-- `build.py` — LaTeX build and PDF-text comparison helper.
-- `requirements.txt` — pinned Python dependencies for the Python utilities.
+---
 
-## Quick start
+## Overview
 
-Use a virtual environment and install the pinned dependencies from the repository root (the directory containing `requirements.txt`):
+This repository provides the reproducibility package for **iPrune**, including the LaTeX manuscript sources, archived experimental records, and verification scripts used to re-check the numerical results reported in the associated paper.
+
+The package is designed for **saved-record verification and numerical recomputation**. Given the archived inputs, the reported quantities—including tables, statistics, certificates, and selected figures—can be re-derived and compared against the corresponding manuscript values.
+
+Importantly, this package does not claim that every historical training run can be regenerated from scratch on a clean machine. See [Scope and Limitations](#scope-and-limitations) for details.
+
+## Repository Structure
+
+```text
+iPrune/
+│
+├── experiments/
+│   ├── reviewer_1/
+│   │   ├── 01_observables/
+│   │   ├── 02_threshold/
+│   │   ├── 03_certificate/
+│   │   └── 04_reproducibility/
+│   │
+│   ├── reviewer_2/
+│   │   ├── 01_certificate/
+│   │   ├── 02_noise/
+│   │   ├── 03_scalability/
+│   │   ├── 04_statistics/
+│   │   ├── 05_qfi/
+│   │   ├── 06_convergence/
+│   │   ├── 07_baselines/
+│   │   └── 08_recovery/
+│   │
+│   └── original/
+│
+├── scripts/
+│   └── index.json
+│
+├── verification/
+│
+├── figures/
+│
+├── manuscript/
+│   ├── clean/
+│   ├── highlighted/
+│   └── response/
+│
+├── reproduce.py
+├── build.py
+└── requirements.txt
+```
+
+**Directory descriptions:**
+
+| Directory / File | Description |
+|---|---|
+| `experiments/reviewer_1/` | Reproducibility checks associated with Reviewer 1 |
+| `experiments/reviewer_2/` | Reproducibility checks associated with Reviewer 2 |
+| `experiments/original/` | Selected original experimental records retained for traceability |
+| `scripts/index.json` | Index mapping each check to its directory and reconstructed historical input paths |
+| `verification/` | Shared verification utilities, saved records, and supporting verification scripts |
+| `figures/` | Figure-generation code and associated outputs |
+| `manuscript/` | Manuscript sources, supplementary material, response letters, and figures |
+| `reproduce.py` | Main command-line entry point for reproducibility checks |
+| `build.py` | LaTeX compilation and PDF text-comparison utility |
+| `requirements.txt` | Pinned Python dependencies for the verification utilities |
+
+## Quick Start
+
+### 1. Environment Setup
+
+Python 3 with the dependencies specified in `requirements.txt` is required.
+
+Create and activate a virtual environment:
+
+**Linux / macOS**
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+```
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+Install the dependencies:
+
+```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Then run one check, all twelve checks, or all checks plus the additional TFIM verification:
+### 2. Run Reproducibility Checks
 
+The main entry point supports three execution modes:
+
+```bash
+# Run a single reproducibility check
+python reproduce.py R2.7
+
+# Run all twelve reproducibility checks
+python reproduce.py
+
+# Run all twelve checks plus additional TFIM verification
+python reproduce.py --full
 ```
-python reproduce.py R2.7      # a single check
-python reproduce.py           # all twelve checks
-python reproduce.py --full    # all twelve checks + verification/certificate/tfim/replay.py and verification/certificate/independent.py
+
+The `--full` option additionally executes:
+
+```text
+verification/certificate/tfim/replay.py
+verification/certificate/independent.py
 ```
 
-Notes:
+These additional scripts provide supporting verification and should not be interpreted as a fresh end-to-end training run.
 
-- The scripts use the active Python interpreter. **Do not run Python with optimization enabled (`-O`)**: the verification code intentionally relies on `assert` statements.
+### 3. Important Execution Notes
+
+- The scripts use the active Python interpreter.
+- **Do not run Python with optimization enabled (`-O`).** The verification code intentionally relies on Python `assert` statements.
 - The runner depends on the repository-relative directory structure. Do not move individual experiment folders or their input files independently.
+- Run commands from the repository root, where `reproduce.py` and `requirements.txt` are located.
 
-## Reproducibility checks
+## Reproducibility Checks
 
-| Check | Topic | Related manuscript location | Entry point |
-| --- | --- | --- | --- |
-| [R1.1 · Magnetization and spin correlations](experiments/reviewer_1/01_observables/README.md) | Observable-level comparison and figure/table checks | Appendix F, Table 19 and Fig. 9 | [run.py](experiments/reviewer_1/01_observables/run.py) |
-| [R1.2 · Actual deleted-gate sets at fixed thresholds](experiments/reviewer_1/02_threshold/README.md) | Threshold-dependent gate-selection checks | Tables 6 and 20 | [run.py](experiments/reviewer_1/02_threshold/run.py) |
-| [R1.3 · MNIST held-out audit and distributional bounds](experiments/reviewer_1/03_certificate/README.md) | Certificate and held-out-data checks | Tables 13 and 21 | [run.py](experiments/reviewer_1/03_certificate/run.py) |
-| [R1.4 · Data encoding and molecular-experiment checks](experiments/reviewer_1/04_reproducibility/README.md) | Encoding and molecular-data reproducibility | Table 2, Table 8, and Sections 3.7–3.8 | [run.py](experiments/reviewer_1/04_reproducibility/run.py) |
-| [R2.1 · Certificate tightness and grouped ablations](experiments/reviewer_2/01_certificate/README.md) | Certificate tightness and ablation checks | Eq. (7), Table 5(b), Tables 12 and 13 | [run.py](experiments/reviewer_2/01_certificate/run.py) |
-| [R2.2 · Finite sampling and noise](experiments/reviewer_2/02_noise/README.md) | Sampling- and noise-related checks | Tables 9–11 | [run.py](experiments/reviewer_2/02_noise/run.py) |
-| [R2.3 · Scale, depth, and cross-task validation](experiments/reviewer_2/03_scalability/README.md) | Scalability and cross-task checks | Fig. 3, Tables 14–16, and Supplementary Tables S5–S9 | [run.py](experiments/reviewer_2/03_scalability/run.py) |
-| [R2.4 · Paired differences and statistical interpretation](experiments/reviewer_2/04_statistics/README.md) | Paired statistical comparisons | Section 3.1 and Table 1 | [run.py](experiments/reviewer_2/04_statistics/run.py) |
-| [R2.5 · QFI truncation sensitivity](experiments/reviewer_2/05_qfi/README.md) | QFI truncation checks | Tables 3 and 23 | [run.py](experiments/reviewer_2/05_qfi/run.py) |
-| [R2.6 · Convergence criteria and pruning ratios](experiments/reviewer_2/06_convergence/README.md) | Convergence and pruning-ratio checks | Table 2 | [run.py](experiments/reviewer_2/06_convergence/run.py) |
-| [R2.7 · Matched-budget, matched-error, and additional baselines](experiments/reviewer_2/07_baselines/README.md) | Baseline-comparison checks | Tables 1, 17, 18, and Supplementary Table S10 | [run.py](experiments/reviewer_2/07_baselines/run.py) |
-| [R2.8 · Before/after recovery-training comparison](experiments/reviewer_2/08_recovery/README.md) | Recovery-training comparison | Tables 7 and 22 | [run.py](experiments/reviewer_2/08_recovery/run.py) |
+The repository contains twelve reproducibility checks organized according to the two rounds of peer review.
 
-The `R1.*` / `R2.*` labels are the item IDs under which these checks were organized during peer review; they are retained here so that the directory layout, the response letters in `manuscript/response/`, and any earlier correspondence stay aligned.
+### Reviewer 1
+
+| ID | Reproducibility Check | Manuscript Reference |
+|---|---|---|
+| R1.1 | Magnetization and spin correlations | Appendix F, Table 19, Fig. 9 |
+| R1.2 | Actual deleted-gate sets at fixed thresholds | Tables 6 and 20 |
+| R1.3 | MNIST held-out audit and distributional bounds | Tables 13 and 21 |
+| R1.4 | Data encoding and molecular-experiment checks | Table 2, Table 8, Sections 3.7–3.8 |
+
+### Reviewer 2
+
+| ID | Reproducibility Check | Manuscript Reference |
+|---|---|---|
+| R2.1 | Certificate tightness and grouped ablations | Eq. (7), Table 5(b), Tables 12 and 13 |
+| R2.2 | Finite sampling and noise | Tables 9–11 |
+| R2.3 | Scale, depth, and cross-task validation | Fig. 3, Tables 14–16, Supplementary Tables S5–S9 |
+| R2.4 | Paired differences and statistical interpretation | Section 3.1, Table 1 |
+| R2.5 | QFI truncation sensitivity | Tables 3 and 23 |
+| R2.6 | Convergence criteria and pruning ratios | Table 2 |
+| R2.7 | Matched-budget, matched-error, and additional baselines | Tables 1, 17, 18, Supplementary Table S10 |
+| R2.8 | Before/after recovery-training comparison | Tables 7 and 22 |
+
+Each check has its own directory containing the corresponding `README.md`, `run.py`, verification code, inputs, and generated results.
+
+The `R1.*` and `R2.*` identifiers are retained from the peer-review process to maintain consistency with the directory structure, response letters in `manuscript/response/`, and previous correspondence.
 
 ### Outputs
 
-Each check writes a report to its own `results/verification.txt`. Some checks also produce additional CSV files or figures; consult the corresponding item-level `README.md` for its exact outputs. The shared certificate/table checks write under `verification/certificate/results`, and the Fig. 9 script writes to `figures/figure9/`.
+Each reproducibility check generates a report at:
 
-The optional `--full` mode additionally runs `verification/certificate/tfim/replay.py` and `verification/certificate/independent.py`. These are supporting verification steps; they should not be described as a fresh end-to-end training run.
-
-## Manuscript build and PDF comparison
-
-The manuscript sources are:
-
-- [Clean manuscript](manuscript/clean/main.tex)
-- [Highlighted manuscript](manuscript/highlighted/main.tex)
-- [Supplementary material](manuscript/clean/supplement.tex)
-- [Reviewer 1 response source](manuscript/response/response-reviewer1.tex)
-- [Reviewer 2 response source](manuscript/response/response-reviewer2.tex)
-
-`build.py` compiles the clean manuscript, highlighted manuscript, supplementary material, and both response TeX files with `pdflatex`, then runs `manuscript/response/response.py` and compares the text of selected generated PDFs against the corresponding reference PDFs. The comparison is a **text-token comparison**, not a visual or pixel-level PDF comparison; pagination and rendering may differ across TeX distributions even when the extracted text is identical.
-
-Requirements: a LaTeX distribution providing `pdflatex` and the packages required by the TeX sources. The script also expects a reference-document directory matching `../01_*` to exist next to the code directory, containing the reference PDFs.
-
+```text
+experiments/<reviewer>/<check>/results/verification.txt
 ```
+
+Some checks additionally generate CSV files and figures. The exact outputs are documented in the corresponding item-level `README.md` files.
+
+Shared verification outputs are written to:
+
+```text
+verification/certificate/results/
+figures/figure9/
+```
+
+## Manuscript Build and PDF Comparison
+
+The repository includes the LaTeX sources for the manuscript and its associated revision materials.
+
+### Available Sources
+
+| Document | Source File |
+|---|---|
+| Clean manuscript | `manuscript/clean/main.tex` |
+| Highlighted manuscript | `manuscript/highlighted/main.tex` |
+| Supplementary material | `manuscript/clean/supplement.tex` |
+| Reviewer 1 response | `manuscript/response/response-reviewer1.tex` |
+| Reviewer 2 response | `manuscript/response/response-reviewer2.tex` |
+
+### Build Requirements
+
+The build process requires:
+
+- A LaTeX distribution providing `pdflatex`.
+- All LaTeX packages required by the manuscript sources.
+- The reference-document directory matching `../01_*`, located next to the code directory and containing the reference PDFs.
+
+### Build Command
+
+From the repository root:
+
+```bash
 python build.py
 ```
 
-Build artifacts are written to `build/`.
+The script performs the following operations:
 
-## Integrity verification
+1. Compiles the clean manuscript.
+2. Compiles the highlighted manuscript.
+3. Compiles the supplementary material.
+4. Compiles both reviewer response documents.
+5. Executes `manuscript/response/response.py`.
+6. Compares extracted PDF text against the corresponding reference PDFs.
 
-The package is checksummed through `verification/SHA256.txt`. A full run verifies every file listed in the manifest; a single-item run verifies the relevant subset together with the shared verification and manuscript-section files.
+**Comparison limitation:** The PDF comparison is based on extracted text tokens, not visual rendering or pixel-level differences. Pagination and visual appearance may vary across LaTeX distributions even when the extracted text is identical.
 
-If a checksum fails, the file differs from the recorded package version — this is not a numerical discrepancy. Do not edit files in place and then interpret a failed checksum as a mismatch in the reported results.
+Build artifacts are written to:
 
-## Scope and limitations
+```text
+build/
+```
 
-- The main workflow verifies saved records and recomputes reported quantities from the archived inputs. It supports inspection of the numerical tables, statistics, certificates, and selected figures; it does not imply that every historical exploratory script, original training pipeline, or external-data workflow runs without additional setup.
-- Some historical scripts may require extra packages, datasets, legacy directory layouts, or local-path adjustments. `requirements.txt` covers the listed verification utilities and is **not** a complete environment specification for every archived script.
-- **No quantum-hardware experiment is claimed by this package.** Any hardware numbers discussed in the manuscript are not part of the archived verification records.
+## Integrity Verification
 
-## Data and code availability
+The package includes a SHA-256 checksum manifest:
 
-All inputs needed by the twelve checks are included in this repository under `experiments/` (and, for the certificate/table checks, under `verification/`). The repository contains no third-party data that could not be redistributed.
+```text
+verification/SHA256.txt
+```
+
+The integrity verification process checks the files listed in this manifest.
+
+- A full run verifies every file included in the manifest.
+- A single-item run verifies the relevant subset together with shared verification and manuscript-section files.
+
+If a checksum fails, the corresponding file differs from the recorded package version. This indicates a file-integrity discrepancy, not necessarily a numerical discrepancy in the experimental results.
+
+**Do not modify files in place and subsequently interpret checksum failures as numerical verification failures.**
+
+## Scope and Limitations
+
+This repository is intended to support transparent verification of the numerical results reported in the associated manuscript.
+
+The following limitations should be noted:
+
+1. **Saved-record verification:** The primary workflow verifies archived experimental records and recomputes reported quantities from the included inputs. It supports inspection of numerical tables, statistical results, certificates, and selected figures.
+
+2. **Historical experiment reconstruction:** The package does not guarantee that every historical exploratory script, original training pipeline, or external-data workflow can be executed without additional configuration.
+
+3. **Environment dependencies:** Some historical scripts may require additional packages, datasets, legacy directory structures, or local-path adjustments. The provided `requirements.txt` covers the listed verification utilities and is not a complete environment specification for every archived script.
+
+4. **Quantum hardware:** No quantum-hardware experiment is claimed by this package. Any hardware-related numerical values discussed in the manuscript are not part of the archived verification records.
+
+## Data and Code Availability
+
+All inputs required by the twelve reproducibility checks are included in this repository under `experiments/` and, where applicable, `verification/`.
+
+The repository does not contain third-party datasets that cannot be redistributed.
+
+The source code, archived records, and verification scripts are provided to facilitate independent inspection and numerical verification of the reported results.
 
 ## Citation
 
-If you use this code or the accompanying records, please cite the associated paper:
+If you use this code or the accompanying experimental records, please cite the associated paper:
 
-> 
-> T. Duan, X. Deng, W. Liu, H. Shao, Q. Yao, and Y. Jiang,
-> “Realized-path state-change certificates for task-conditioned quantum-circuit pruning,”
+> T. Duan, X. Deng, W. Liu, H. Shao, Q. Yao, and Y. Jiang,  
+> "Realized-path state-change certificates for task-conditioned quantum-circuit pruning,"  
 > *Physica Scripta* (revision submitted).
 
-```
+### BibTeX
+
+```bibtex
 @article{duan2026iprune,
   title   = {Realized-Path State-Change Certificates for Task-Conditioned Quantum-Circuit Pruning},
   author  = {Duan, T. and Deng, X. and Liu, W. and Shao, H. and Yao, Q. and Jiang, Y.},
@@ -124,14 +290,15 @@ If you use this code or the accompanying records, please cite the associated pap
 }
 ```
 
-The volume/page numbers and DOI will be added here once the article is accepted and typeset. Corresponding author: Xing Deng (`xdeng@just.edu.cn`).
+The volume, page numbers, and DOI will be added once the article is accepted and typeset.
 
-Author's Google Scholar profile: [https://scholar.google.com/citations?user=d3mvChQAAAAJ&hl=en](https://scholar.google.com/citations?user=d3mvChQAAAAJ&hl=en)
+**Corresponding author:** Xing Deng  
+**Email:** xdeng@just.edu.cn
+
+**Google Scholar:**  
+https://scholar.google.com/citations?user=d3mvChQAAAAJ&hl=en
 
 ## Contact
 
-Questions about the code, the records, or the reproduction workflow are welcome — please open an issue in this repository.
+For questions regarding the code, archived experimental records, or reproducibility workflow, please open an issue in this GitHub repository.
 
-```
-
-```
